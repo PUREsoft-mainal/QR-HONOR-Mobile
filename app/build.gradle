@@ -35,6 +35,10 @@ dependencies {
     
     // مكتبة جوجل الرسمية المدمجة لقراءة QR والكاميرا
     implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+
+        // مكتبة جوجل لقراءة QR من الصور المحفوظة في المعرض
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+
     
     // مكتبة جوجل الرسمية لقراءة النصوص من الورق (OCR) بدون إنترنت
     implementation 'com.google.mlkit:text-recognition:16.0.1'
