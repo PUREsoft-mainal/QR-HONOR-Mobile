@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0E17"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingBottom="12dp"
+            android:text="⚡ QR HONOR MOBILE ⚡"
+            android:textColor="#00F3FF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. البيانات أو محتوى الرمز المقروء (حد أقصى 9 أسطر):"
+            android:textColor="#FFD700"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etInputText"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="6dp"
+            android:background="#1F2937"
+            android:gravity="top|start"
+            android:hint="اكتب البيانات هنا أو امسح رمزاً..."
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:text="SN-2026-HONOR"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#9CA3AF"
+            android:textSize="15sp" />
+
+        <!-- أزرار القراءة والمسح -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnScanQr"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="#7C3AED"
+                android:text="📷 مسح QR"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnScanImg"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="#2563EB"
+                android:text="🖼️ QR من صورة"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnScanPaper"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#D97706"
+            android:text="📄 تحويل نص ورقة (حد أقصى 9 أسطر)"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <!-- اختيار مقاس الطابعة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="2. مقاس الورقة / الطابعة:"
+            android:textColor="#FFD700"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgPaperSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbA4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="A4 عادي"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rb80mm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="كاشير 80mm"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rb58mm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ملصق 58mm"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <!-- معاينة الورقة النهائية -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="معاينة الورقة (الرمز + البيانات)"
+            android:textColor="#00F3FF"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/ivPreviewSheet"
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:layout_marginTop="8dp"
+            android:background="#111827"
+            android:padding="8dp"
+            android:scaleType="fitCenter" />
+
+        <!-- زر الطباعة اللاسلكية -->
+        <Button
+            android:id="@+id/btnPrint"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="14dp"
+            android:backgroundTint="#10B981"
+            android:text="🖨️ طباعة الورقة لاسلكياً الآن"
+            android:textColor="#0A0E17"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
