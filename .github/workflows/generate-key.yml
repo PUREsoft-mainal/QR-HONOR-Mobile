@@ -1,0 +1,26 @@
+name: Generate Master Keystore
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create JKS Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore honor_master.jks \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -alias honor_key \
+            -storepass Honor2026Pass \
+            -keypass Honor2026Pass \
+            -dname "CN=Mostafa, OU=The HONOR, O=The HONOR, L=Sers El-Layan, ST=Menoufia, C=EG"
+
+      - name: Upload Keystore Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HONOR-Master-Keystore
+          path: honor_master.jks
