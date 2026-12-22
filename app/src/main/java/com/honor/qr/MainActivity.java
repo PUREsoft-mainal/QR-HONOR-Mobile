@@ -18,6 +18,9 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.print.PrintHelper;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
 
 import com.google.mlkit.vision.barcode.BarcodeScanner;
 import com.google.mlkit.vision.barcode.BarcodeScanning;
@@ -109,6 +112,12 @@ public class MainActivity extends AppCompatActivity {
         btnPrint.setOnClickListener(v -> printCurrentSheet());
 
         generatePreviewSheet(etInputText.getText().toString());
+                // تهيئة وتشغيل إعلانات AdMob
+        MobileAds.initialize(this, initializationStatus -> {});
+        AdView adView = findViewById(R.id.adView);
+        AdRequest adRequest = new AdRequest.Builder().build();
+        adView.loadAd(adRequest);
+
     }
 
       private void enforceNineLinesAndGenerate(String input) {
