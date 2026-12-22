@@ -7,6 +7,7 @@ android {
     compileSdk 34
 
     defaultConfig {
+        multiDexEnabled true
         applicationId "com.honor.qr"
         minSdk 24
         targetSdk 34
