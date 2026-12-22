@@ -52,4 +52,8 @@ dependencies {
     
     // مكتبة جوجل الرسمية لقراءة النصوص من الورق (OCR) بدون إنترنت
     implementation 'com.google.mlkit:text-recognition:16.0.1'
+
+        // مكتبة إعلانات Google AdMob
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+
 }
