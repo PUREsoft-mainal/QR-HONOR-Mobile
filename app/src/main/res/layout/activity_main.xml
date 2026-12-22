@@ -157,5 +157,16 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+                <!-- شريط إعلانات AdMob السفلي -->
+        <com.google.android.gms.ads.AdView
+            xmlns:ads="http://android.com"
+            android:id="@+id/adView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            ads:adSize="BANNER"
+            ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+
+
     </LinearLayout>
 </ScrollView>
