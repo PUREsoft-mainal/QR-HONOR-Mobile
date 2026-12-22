@@ -112,11 +112,17 @@ public class MainActivity extends AppCompatActivity {
         btnPrint.setOnClickListener(v -> printCurrentSheet());
 
         generatePreviewSheet(etInputText.getText().toString());
-        // تهيئة وتشغيل إعلانات AdMob
-        MobileAds.initialize(this, initializationStatus -> {});
-        AdView adView = findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder().build();
-        adView.loadAd(adRequest);
+        // تهيئة وتشغيل إعلانات AdMob بأمان تام دون إغلاق التطبيق عند أي خطأ
+        try {
+            MobileAds.initialize(this, initializationStatus -> {});
+            AdView adView = findViewById(R.id.adView);
+            if (adView != null) {
+                AdRequest adRequest = new AdRequest.Builder().build();
+                adView.loadAd(adRequest);
+            }
+        } catch (Exception e) {
+            // تجاهل أي خطأ إعلاني لضمان استمرار عمل التطبيق بسلاسة
+        }
 
     }
 
