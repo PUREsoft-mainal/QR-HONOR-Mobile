@@ -42,6 +42,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import android.Manifest;
+import android.animation.ArgbEvaluator;
+import android.animation.ValueAnimator;
+import android.content.pm.PackageManager;
+import android.graphics.drawable.GradientDrawable;
+import androidx.core.content.ContextCompat;
+
+
 public class MainActivity extends AppCompatActivity {
 
     private EditText etInputText;
