@@ -57,9 +57,10 @@
                 android:layout_height="50dp"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="#7C3AED"
                 android:text="📷 مسح QR"
-                android:textColor="#FFFFFF"
+                android:background="@drawable/btn_gold_neon"
+                app:backgroundTint="@null"
+                android:textColor="#040711"
                 android:textStyle="bold" />
 
             <Button
@@ -68,9 +69,10 @@
                 android:layout_height="50dp"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="#2563EB"
                 android:text="🖼️ QR من صورة"
-                android:textColor="#FFFFFF"
+                android:background="@drawable/btn_gold_neon"
+                app:backgroundTint="@null"
+                android:textColor="#040711"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -79,9 +81,10 @@
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginTop="8dp"
-            android:backgroundTint="#D97706"
             android:text="📄 تحويل نص ورقة (حد أقصى 9 أسطر)"
-            android:textColor="#FFFFFF"
+            android:background="@drawable/btn_gold_neon"
+            app:backgroundTint="@null"
+            android:textColor="#040711"
             android:textStyle="bold" />
 
         <!-- اختيار مقاس الطابعة -->
@@ -151,9 +154,10 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="14dp"
-            android:backgroundTint="#10B981"
             android:text="🖨️ طباعة الورقة لاسلكياً الآن"
-            android:textColor="#0A0E17"
+            android:background="@drawable/btn_gold_neon"
+            app:backgroundTint="@null"
+            android:textColor="#040711"
             android:textSize="16sp"
             android:textStyle="bold" />
 
