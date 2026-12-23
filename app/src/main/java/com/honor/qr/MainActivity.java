@@ -67,6 +67,16 @@ public class MainActivity extends AppCompatActivity {
     private final ActivityResultLauncher<Void> takePaperPhotoLauncher =
             registerForActivityResult(new ActivityResultContracts.TakePicturePreview(), this::processTextFromBitmap);
 
+    private final ActivityResultLauncher<String> requestCameraPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (isGranted) {
+                    takePaperPhotoLauncher.launch(null);
+                } else {
+                    Toast.makeText(this, "يجب السماح بصلاحية الكاميرا لتصوير الورقة!", Toast.LENGTH_LONG).show();
+                }
+            });
+
+
       @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
