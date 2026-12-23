@@ -122,10 +122,19 @@ public class MainActivity extends AppCompatActivity {
             new androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle("مصدر الورقة المكتوبة")
                     .setMessage("اختر طريقة التقاط النص (حد أقصى 9 أسطر):")
-                    .setPositiveButton("📷 تصوير بالكاميرا", (dialog, which) -> takePaperPhotoLauncher.launch(null))
+                    .setPositiveButton("📷 تصوير بالكاميرا", (dialog, which) -> {
+                        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                            takePaperPhotoLauncher.launch(null);
+                        } else {
+                            requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+                        }
+                    })
                     .setNegativeButton("🖼️ اختيار من الاستوديو", (dialog, which) -> pickPaperImageLauncher.launch("image/*"))
                     .show();
         });
+
+        // تشغيل حركة إضاءة النيون الأرجواني حول الأزرار الذهبية
+        startNeonPulseAnimation(btnScanQr, btnScanImg, btnScanPaper, btnPrint);
 
         btnPrint.setOnClickListener(v -> printCurrentSheet());
 
