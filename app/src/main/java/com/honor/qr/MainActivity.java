@@ -315,4 +315,27 @@ public class MainActivity extends AppCompatActivity {
         printHelper.setScaleMode(PrintHelper.SCALE_MODE_FIT);
         printHelper.printBitmap("QR_HONOR_Print", currentSheetBitmap);
     }
+
+        private void startNeonPulseAnimation(Button... buttons) {
+        ValueAnimator colorAnim = ValueAnimator.ofObject(
+                new ArgbEvaluator(),
+                Color.parseColor("#7B1FA2"), // أرجواني داكن متوهج
+                Color.parseColor("#E040FB"), // نيون أرجواني ساطع
+                Color.parseColor("#EA80FC")  // وميض نيون فاتح
+        );
+        colorAnim.setDuration(1400);
+        colorAnim.setRepeatMode(ValueAnimator.REVERSE);
+        colorAnim.setRepeatCount(ValueAnimator.INFINITE);
+        colorAnim.addUpdateListener(animator -> {
+            int animatedColor = (int) animator.getAnimatedValue();
+            for (Button btn : buttons) {
+                if (btn != null && btn.getBackground() instanceof GradientDrawable) {
+                    GradientDrawable drawable = (GradientDrawable) btn.getBackground().mutate();
+                    drawable.setStroke(7, animatedColor);
+                }
+            }
+        });
+        colorAnim.start();
+    }
+
 }
